@@ -10,7 +10,9 @@ This project analyzes Automatic Identification System (AIS) data to understand v
 │   └── vessel_map.html           # Interactive vessel map (generated)
 ├── requirements.txt              # Python dependencies
 ├── .gitignore                   # Git ignore rules
-└── README.md                    # This file
+├── CONTRIBUTING.md              # Contribution and data handling guidelines
+├── ROADMAP.md                   # Planned development milestones
+└── Readme.md                    # This file
 ```
 
 ## 🚀 Quick Start
@@ -23,8 +25,8 @@ This project analyzes Automatic Identification System (AIS) data to understand v
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd AIS
+   git clone https://github.com/khaannz/AIS-vessel-Analysis.git
+   cd AIS-vessel-Analysis
    ```
 
 2. **Create virtual environment**
@@ -36,7 +38,7 @@ This project analyzes Automatic Identification System (AIS) data to understand v
 
 3. **Install dependencies**
    ```bash
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
 4. **Get the data**
@@ -88,7 +90,13 @@ See `requirements.txt` for complete list:
 
 ## 🤝 Contributing
 
-This is a student project for maritime data analysis. Suggestions welcome!
+This is a research prototype for maritime data analysis. Suggestions and reproducible bug reports are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes and see [ROADMAP.md](ROADMAP.md) for planned development.
+
+## Interpretation and limitations
+
+Speed thresholds are heuristic: a low reported speed alone does not establish that a vessel is alongside a berth. AIS position errors, irregular reporting intervals and missing observations can affect inferred stops, distances and journey boundaries. Journey detection in the current notebook should not be treated as a validated measure of berth or terminal utilization. The research roadmap separates these proposed extensions from existing functionality.
+
+For reproducible results, record the source and date range of your authorized AIS data, Python and package versions, and any changed thresholds. Generated maps are derived outputs and may need to be regenerated locally. The repository does not distribute the input dataset.
 
 ## 📝 Notes
 
