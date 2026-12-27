@@ -3,8 +3,10 @@
 The current repository documents a notebook-based AIS trajectory analysis prototype. The following items are planned work, not claims of completed functionality.
 
 ## Reproducibility
-- [ ] Document required CSV columns, units, timestamp conventions and data provenance.
-- [ ] Add a small synthetic AIS fixture and expected journey outputs.
+- [x] Document the required CSV header, units and timestamp-format assumptions in [the input data guide](docs/input-data.md).
+- [x] Add an independent preflight checker with a synthetic CSV and regression tests.
+- [ ] Document the provenance and exact timezone of individual research datasets.
+- [ ] Add expected journey segmentation outputs for the synthetic AIS fixture.
 - [ ] Record tested Python and dependency versions.
 
 ## Reliability

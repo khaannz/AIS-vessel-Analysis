@@ -8,6 +8,10 @@ This project analyzes Automatic Identification System (AIS) data to understand v
 ├── Notebook/
 │   ├── ais_data_analysis.ipynb    # Main analysis notebook
 │   └── vessel_map.html           # Interactive vessel map (generated)
+├── ais_csv_check.py              # CSV preflight validation
+├── examples/synthetic_ais.csv     # Fictional input fixture
+├── tests/test_ais_csv_check.py    # Automated unit tests
+├── docs/input-data.md            # Input schema and validation guide
 ├── requirements.txt              # Python dependencies
 ├── .gitignore                   # Git ignore rules
 ├── CONTRIBUTING.md              # Contribution and data handling guidelines
@@ -45,7 +49,14 @@ This project analyzes Automatic Identification System (AIS) data to understand v
    - Place your AIS CSV file in `data/aisdk-2025-03-01.csv`
    - Or update the file path in the notebook
 
-5. **Run the analysis**
+5. **Check the input format** (optional, recommended)
+   ```bash
+   python ais_csv_check.py examples/synthetic_ais.csv --timestamp-format "%Y-%m-%d %H:%M:%S"
+   python -m unittest discover -s tests -v
+   ```
+   Replace the example path with your authorized dataset. See [the input data guide](docs/input-data.md) for the exact CSV fields, timestamp assumptions, limitations and exit codes. The synthetic fixture checks the preflight tool only.
+
+6. **Run the analysis**
    ```bash
    jupyter notebook Notebook/ais_data_analysis.ipynb
    ```
