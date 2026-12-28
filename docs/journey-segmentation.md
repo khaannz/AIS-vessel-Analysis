@@ -2,7 +2,27 @@
 
 The standalone `ais_journey.segment_vessel` function is a direct extraction of the notebook's journey-segmentation cell for **one** prepared vessel. It does not replace or edit the notebook.
 
-## Run the synthetic example
+## Command-line example
+
+The standalone workflow combines the CSV preflight check, explicit vessel selection and the notebook-derived segmentation function. It runs locally without the notebook, maps or private research data.
+
+From the repository root in a Python 3.12 environment:
+
+```bash
+python -m pip install -r requirements-test.txt
+python ais_analyze.py examples/synthetic_ais.csv --mmsi 000000001 --timestamp-format "%Y-%m-%d %H:%M:%S"
+python -m unittest discover -s tests -v
+```
+
+The example yields four observations, one journey, one stop observation and three moving observations. Compare the JSON report with [the expected output](../examples/synthetic_journey_expected.json); an end-to-end regression test checks this automatically.
+
+The command requires the full input CSV to pass the preflight checker, even for observations of other vessels. It is intentionally strict and does not silently remove bad records. Select an MMSI as a nine-digit string (leading zeros preserved). Use the actual source timestamp format; consistent parsed datetimes are required, and no time zone is inferred or assigned. The selected track is sorted chronologically, preserving input order for equal timestamps. The existing notebook's exploratory data filtering and vessel-selection behavior is unchanged.
+
+Output includes observation counts, state counts, segment start/end times, elapsed minutes, mean raw speed and qualifying journey IDs (null otherwise). Numeric summaries are rounded to six decimal places for serialization only; segmentation decisions use the original values. The workflow loads the three analysis columns into memory after a full preflight pass, so it is not a streaming segmentation engine.
+
+Exit codes: 0 = success; 1 = invalid input/preflight failure or selected vessel not found; 2 = input/read error (also command-line argument errors from argparse). On failure, no partial JSON report is printed.
+
+## Run the synthetic example in Python
 
 From the repository root, with pandas and NumPy installed:
 

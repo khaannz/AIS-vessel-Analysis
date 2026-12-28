@@ -6,7 +6,7 @@ Contributions to AIS trajectory analysis are welcome. Open an issue describing t
 
 1. Clone the repository and install dependencies from `requirements.txt` in a virtual environment.
 2. Create a feature branch and make a focused change.
-3. Run the relevant notebook cells using data you are authorized to use. Record the Python version, input schema, and parameters.
+3. Run the standalone regression suite from the repository root with `python -m unittest discover -s tests -v`. For the tested Python 3.12 dependency baseline, install `requirements-test.txt`. If changing notebook behavior, also run the relevant notebook cells using data you are authorized to use. Record the Python version, input schema, and parameters.
 4. Check timestamp ordering, invalid coordinates, missing speeds, and journey boundaries where relevant.
 5. Submit a pull request explaining the change, validation performed, and remaining limitations.
 

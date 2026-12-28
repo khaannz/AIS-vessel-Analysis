@@ -1,0 +1,4 @@
+# Known-tested baseline for the standalone tools and regression suite.
+# Use Python 3.12; full notebook dependencies are in requirements.txt.
+numpy==2.3.5
+pandas==2.2.3

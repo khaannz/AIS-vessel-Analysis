@@ -10,15 +10,29 @@ This project analyzes Automatic Identification System (AIS) data to understand v
 │   └── vessel_map.html           # Interactive vessel map (generated)
 ├── ais_csv_check.py              # CSV preflight validation
 ├── ais_journey.py                # Reusable journey segmentation
-├── examples/synthetic_ais.csv     # Fictional input fixture
+├── ais_analyze.py                # Strict CSV-to-journey-report command
+├── examples/                     # Fictional input and expected report
 ├── tests/                        # CSV and journey regression tests
 ├── docs/                         # Input and journey validation guides
-├── requirements.txt              # Python dependencies
+├── requirements.txt              # Full notebook dependencies
+├── requirements-test.txt         # Tested standalone dependency baseline
 ├── .gitignore                   # Git ignore rules
 ├── CONTRIBUTING.md              # Contribution and data handling guidelines
 ├── ROADMAP.md                   # Planned development milestones
 └── Readme.md                    # This file
 ```
+
+## Quick standalone example (no notebook)
+
+In a Python 3.12 virtual environment, run:
+
+```bash
+python -m pip install -r requirements-test.txt
+python ais_analyze.py examples/synthetic_ais.csv --mmsi 000000001 --timestamp-format "%Y-%m-%d %H:%M:%S"
+python -m unittest discover -s tests -v
+```
+
+Expected: four observations, one qualifying journey and two segments. See [the complete expected report](examples/synthetic_journey_expected.json) and [input/CLI limitations](docs/journey-segmentation.md). The fixture is fictional; this is a software regression example, not a berth-utilization result.
 
 ## 🚀 Quick Start
 
@@ -105,7 +119,7 @@ See `requirements.txt` for complete list:
 
 ## Tests
 
-Run `python -m unittest discover -s tests -v` from the repository root. The CSV tests use the Python standard library; the journey tests also need pandas and NumPy. See [validation and limitations](docs/journey-segmentation.md) for the verified versions and scope.
+Run `python -m unittest discover -s tests -v` from the repository root. The CSV tests use the Python standard library; the journey and command-line tests also need pandas and NumPy. `requirements-test.txt` pins those two packages to the tested versions (not a complete transitive dependency lock). See [validation and limitations](docs/journey-segmentation.md) for the verified versions and scope.
 
 ## 🤝 Contributing
 

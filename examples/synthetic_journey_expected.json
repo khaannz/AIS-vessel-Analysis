@@ -1,0 +1,32 @@
+{
+  "mmsi": "000000001",
+  "observations": 4,
+  "journeys": 1,
+  "state_counts": {
+    "stop": 1,
+    "moving": 3,
+    "gap": 0
+  },
+  "segments": [
+    {
+      "segment_id": 1,
+      "state": "stop",
+      "observations": 1,
+      "start_time": "2026-01-01T10:00:00",
+      "end_time": "2026-01-01T10:00:00",
+      "duration_min": 0.0,
+      "avg_speed_kn": 0.2,
+      "journey_id": null
+    },
+    {
+      "segment_id": 2,
+      "state": "moving",
+      "observations": 3,
+      "start_time": "2026-01-01T10:05:00",
+      "end_time": "2026-01-01T10:35:00",
+      "duration_min": 30.0,
+      "avg_speed_kn": 3.033333,
+      "journey_id": 1
+    }
+  ]
+}

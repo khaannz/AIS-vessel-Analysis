@@ -7,6 +7,8 @@ The current repository documents a notebook-based AIS trajectory analysis protot
 - [x] Add an independent preflight checker with a synthetic CSV and regression tests.
 - [ ] Document the provenance and exact timezone of individual research datasets.
 - [x] Add expected journey segmentation outputs for the synthetic AIS fixture in [the journey guide](docs/journey-segmentation.md).
+- [x] Provide a strict, executable CSV-to-journey workflow and compare its output with a committed synthetic report.
+- [ ] Run the standalone regression suite automatically in CI.
 - [x] Record tested Python, pandas and NumPy versions for the standalone validation and segmentation tests.
 - [ ] Verify and record the full notebook environment.
 
@@ -23,4 +25,5 @@ The current repository documents a notebook-based AIS trajectory analysis protot
 
 ## Public release readiness
 - [ ] Confirm rights to redistribute code and example data and select an appropriate license.
-- [ ] Document limitations and provide a reproducible example workflow.
+- [x] Document standalone workflow limitations and provide a reproducible synthetic example.
+- [ ] Document full notebook and research-data reproduction requirements.
