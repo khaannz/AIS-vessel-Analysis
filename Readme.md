@@ -12,7 +12,8 @@ This project analyzes Automatic Identification System (AIS) data to understand v
 ├── ais_journey.py                # Reusable journey segmentation
 ├── ais_analyze.py                # Strict CSV-to-journey-report command
 ├── examples/                     # Fictional input and expected report
-├── tests/                        # CSV and journey regression tests
+├── tests/                        # CSV, journey and notebook-parity tests
+├── .github/workflows/            # Standalone GitHub Actions workflow
 ├── docs/                         # Input and journey validation guides
 ├── requirements.txt              # Full notebook dependencies
 ├── requirements-test.txt         # Tested standalone dependency baseline
@@ -120,6 +121,8 @@ See `requirements.txt` for complete list:
 ## Tests
 
 Run `python -m unittest discover -s tests -v` from the repository root. The CSV tests use the Python standard library; the journey and command-line tests also need pandas and NumPy. `requirements-test.txt` pins those two packages to the tested versions (not a complete transitive dependency lock). See [validation and limitations](docs/journey-segmentation.md) for the verified versions and scope.
+
+The [standalone CI workflow](.github/workflows/standalone-tests.yml) is configured for pushes to `main`, pull requests and manual runs on Python 3.12. It runs the regression suite and synthetic command-line example without external AIS data. See [GitHub Actions](https://github.com/khaannz/AIS-vessel-Analysis/actions) for actual run status.
 
 ## 🤝 Contributing
 
