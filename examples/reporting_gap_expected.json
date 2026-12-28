@@ -1,0 +1,173 @@
+{
+  "scenarios": [
+    {
+      "profile": "constant_motion",
+      "sampling": "every_5_min",
+      "observations": 25,
+      "max_interval_min": 5,
+      "state_counts": {
+        "stop": 0,
+        "moving": 25,
+        "gap": 0
+      },
+      "journeys": 1,
+      "journey_spans_min": [
+        [
+          0,
+          120
+        ]
+      ],
+      "journey_elapsed_min": 120
+    },
+    {
+      "profile": "constant_motion",
+      "sampling": "every_15_min",
+      "observations": 9,
+      "max_interval_min": 15,
+      "state_counts": {
+        "stop": 0,
+        "moving": 9,
+        "gap": 0
+      },
+      "journeys": 1,
+      "journey_spans_min": [
+        [
+          0,
+          120
+        ]
+      ],
+      "journey_elapsed_min": 120
+    },
+    {
+      "profile": "constant_motion",
+      "sampling": "every_30_min",
+      "observations": 5,
+      "max_interval_min": 30,
+      "state_counts": {
+        "stop": 0,
+        "moving": 5,
+        "gap": 0
+      },
+      "journeys": 1,
+      "journey_spans_min": [
+        [
+          0,
+          120
+        ]
+      ],
+      "journey_elapsed_min": 120
+    },
+    {
+      "profile": "constant_motion",
+      "sampling": "every_40_min",
+      "observations": 4,
+      "max_interval_min": 40,
+      "state_counts": {
+        "stop": 0,
+        "moving": 1,
+        "gap": 3
+      },
+      "journeys": 0,
+      "journey_spans_min": [],
+      "journey_elapsed_min": 0
+    },
+    {
+      "profile": "constant_motion",
+      "sampling": "local_outage",
+      "observations": 18,
+      "max_interval_min": 40,
+      "state_counts": {
+        "stop": 0,
+        "moving": 17,
+        "gap": 1
+      },
+      "journeys": 2,
+      "journey_spans_min": [
+        [
+          0,
+          30
+        ],
+        [
+          75,
+          120
+        ]
+      ],
+      "journey_elapsed_min": 75
+    },
+    {
+      "profile": "stop_move_stop",
+      "sampling": "every_5_min",
+      "observations": 25,
+      "max_interval_min": 5,
+      "state_counts": {
+        "stop": 10,
+        "moving": 15,
+        "gap": 0
+      },
+      "journeys": 1,
+      "journey_spans_min": [
+        [
+          30,
+          100
+        ]
+      ],
+      "journey_elapsed_min": 70
+    },
+    {
+      "profile": "stop_move_stop",
+      "sampling": "every_15_min",
+      "observations": 9,
+      "max_interval_min": 15,
+      "state_counts": {
+        "stop": 2,
+        "moving": 7,
+        "gap": 0
+      },
+      "journeys": 0,
+      "journey_spans_min": [],
+      "journey_elapsed_min": 0
+    },
+    {
+      "profile": "stop_move_stop",
+      "sampling": "every_30_min",
+      "observations": 5,
+      "max_interval_min": 30,
+      "state_counts": {
+        "stop": 1,
+        "moving": 4,
+        "gap": 0
+      },
+      "journeys": 0,
+      "journey_spans_min": [],
+      "journey_elapsed_min": 0
+    },
+    {
+      "profile": "stop_move_stop",
+      "sampling": "every_40_min",
+      "observations": 4,
+      "max_interval_min": 40,
+      "state_counts": {
+        "stop": 1,
+        "moving": 0,
+        "gap": 3
+      },
+      "journeys": 0,
+      "journey_spans_min": [],
+      "journey_elapsed_min": 0
+    },
+    {
+      "profile": "stop_move_stop",
+      "sampling": "local_outage",
+      "observations": 18,
+      "max_interval_min": 40,
+      "state_counts": {
+        "stop": 10,
+        "moving": 7,
+        "gap": 1
+      },
+      "journeys": 0,
+      "journey_spans_min": [],
+      "journey_elapsed_min": 0
+    }
+  ]
+}

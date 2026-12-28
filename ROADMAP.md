@@ -9,7 +9,7 @@ The current repository documents a notebook-based AIS trajectory analysis protot
 - [x] Add expected journey segmentation outputs for the synthetic AIS fixture in [the journey guide](docs/journey-segmentation.md).
 - [x] Provide a strict, executable CSV-to-journey workflow and compare its output with a committed synthetic report.
 - [x] Configure a GitHub Actions workflow for standalone regression tests and the synthetic CLI report.
-- [ ] Verify a successful hosted CI run.
+- [x] Verify a successful hosted CI run ([31 tests and synthetic CLI check](https://github.com/khaannz/AIS-vessel-Analysis/actions/runs/52301574124)).
 - [x] Record tested Python, pandas and NumPy versions for the standalone validation and segmentation tests.
 - [ ] Verify and record the full notebook environment.
 
@@ -18,7 +18,8 @@ The current repository documents a notebook-based AIS trajectory analysis protot
 - [x] Regression-test speed and duration thresholds, duplicate timestamps, invalid CSV positions and gap handling on synthetic data.
 - [x] Add an automated comparison with the actual notebook segmentation cell on 34 fictional tracks.
 - [ ] Validate the complete notebook pipeline on authorized data, including missing observations and invalid coordinates.
-- [ ] Evaluate sensitivity to reporting gaps and segmentation thresholds.
+- [x] Demonstrate reporting-gap and observation-frequency sensitivity on reproducible synthetic tracks ([stress example](docs/reporting-gap-sensitivity.md)).
+- [ ] Evaluate sensitivity to alternative segmentation thresholds and representative reporting patterns on authorized data.
 
 ## Maritime research extensions
 - [ ] Investigate berth and terminal geometry matching.

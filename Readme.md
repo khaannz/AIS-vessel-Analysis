@@ -85,7 +85,7 @@ Expected: four observations, one qualifying journey and two segments. See [the c
 - **Gaps**: Time since the previous observation exceeds 30 minutes; this overrides the speed-based state.
 - **Journeys**: Contiguous moving segments with mean raw speed ≥3 knots and elapsed duration ≥10 minutes.
 
-The standalone [`ais_journey.py`](ais_journey.py) mirrors the notebook's segmentation cell for a single prepared vessel. See the [reproducible journey example](docs/journey-segmentation.md) for expected results, input requirements and threshold behavior. The original notebook is unchanged.
+The standalone [`ais_journey.py`](ais_journey.py) mirrors the notebook's segmentation cell for a single prepared vessel. See the [reproducible journey example](docs/journey-segmentation.md) for expected results, input requirements and threshold behavior. The original notebook is unchanged. The [reporting-gap sensitivity example](docs/reporting-gap-sensitivity.md) demonstrates how different observation frequencies and a local outage change inferred journey counts and boundaries, without changing the thresholds.
 
 ### Key Features
 - ✅ Data quality checks and timestamp validation
