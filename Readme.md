@@ -33,7 +33,7 @@ python ais_analyze.py examples/synthetic_ais.csv --mmsi 000000001 --timestamp-fo
 python -m unittest discover -s tests -v
 ```
 
-Expected: four observations, one qualifying journey and two segments. See [the complete expected report](examples/synthetic_journey_expected.json) and [input/CLI limitations](docs/journey-segmentation.md). The fixture is fictional; this is a software regression example, not a berth-utilization result.
+Expected: four observations, one qualifying journey and two segments. See [the complete expected report](examples/synthetic_journey_expected.json) and [input/CLI limitations](docs/journey-segmentation.md). The fixture is fictional; this is a software regression example, not a berth-utilization result. The standalone command validates and selects the vessel with a single CSV parser, rejecting malformed records instead of analyzing partially validated input.
 
 ## 🚀 Quick Start
 

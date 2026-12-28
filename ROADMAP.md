@@ -17,6 +17,7 @@ The current repository documents a notebook-based AIS trajectory analysis protot
 - [x] Extract the notebook's single-vessel journey segmentation into an independently testable function (notebook unchanged).
 - [x] Regression-test speed and duration thresholds, duplicate timestamps, invalid CSV positions and gap handling on synthetic data.
 - [x] Add an automated comparison with the actual notebook segmentation cell on 34 fictional tracks.
+- [x] Share CSV parsing between preflight and journey analysis; regression-test malformed records, NUL headers, quoted fields and vessel selection.
 - [ ] Validate the complete notebook pipeline on authorized data, including missing observations and invalid coordinates.
 - [x] Demonstrate reporting-gap and observation-frequency sensitivity on reproducible synthetic tracks ([stress example](docs/reporting-gap-sensitivity.md)).
 - [ ] Evaluate sensitivity to alternative segmentation thresholds and representative reporting patterns on authorized data.

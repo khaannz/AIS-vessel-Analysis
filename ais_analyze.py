@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ais_csv_check import inspect_csv
+from ais_csv_check import read_vessel_csv
 from ais_journey import TIMESTAMP, segment_vessel
 
 
@@ -23,22 +23,16 @@ def analyze_csv(path, mmsi, timestamp_format):
     if not timestamp_format:
         raise ValueError("An explicit timestamp format is required")
 
-    preflight = inspect_csv(path, timestamp_format)
+    preflight, observations = read_vessel_csv(path, mmsi, timestamp_format)
     if not preflight["ok"]:
         raise ValueError("CSV preflight failed: " + json.dumps(preflight, sort_keys=True))
-
-    source = pd.read_csv(
-        path, usecols=[TIMESTAMP, "MMSI", "SOG"],
-        dtype={TIMESTAMP: str, "MMSI": str}, encoding="utf-8-sig",
-    )
-    source["MMSI"] = source["MMSI"].str.strip()
-    track = source.loc[source["MMSI"] == mmsi].copy()
-    if track.empty:
+    if not observations:
         raise ValueError(f"No observations found for MMSI {mmsi}")
-    track[TIMESTAMP] = pd.to_datetime(
-        track[TIMESTAMP].str.strip(), format=timestamp_format, errors="raise"
-    )
-    track["SOG"] = pd.to_numeric(track["SOG"], errors="raise")
+
+    track = pd.DataFrame(observations, columns=[TIMESTAMP, "MMSI", "SOG"])
+    # Convert validated Python datetimes to pandas' datetime dtype. Mixed
+    # timezone offsets (or timestamps outside pandas' range) are rejected.
+    track[TIMESTAMP] = pd.to_datetime(track[TIMESTAMP], errors="raise")
     track = track.sort_values(TIMESTAMP, kind="stable")
 
     annotated, stats = segment_vessel(track)
@@ -77,7 +71,7 @@ def main():
     args = parser.parse_args()
     try:
         report = analyze_csv(args.csv_path, args.mmsi, args.timestamp_format)
-    except (OSError, UnicodeError, csv.Error, pd.errors.ParserError) as exc:
+    except (OSError, UnicodeError, csv.Error) as exc:
         print(f"Could not read CSV: {exc}", file=sys.stderr)
         return 2
     except ValueError as exc:
