@@ -20,7 +20,7 @@ python ais_csv_check.py examples/synthetic_ais.csv --timestamp-format "%Y-%m-%d 
 python -m unittest discover -s tests -v
 ```
 
-The deliberately fictional example contains five AIS-like observations. It is designed to test input parsing, **not** to represent a real vessel or validate the notebook's journey detection or maritime performance. Its identifiers and coordinates are synthetic.
+The deliberately fictional example contains five AIS-like observations. It is designed to test input parsing and the [standalone journey heuristic](journey-segmentation.md), **not** to represent a real vessel or validate maritime performance. Its identifiers and coordinates are synthetic.
 
 For your own data, replace the example path and supply the correct timestamp format if known. Without that option, the checker only checks the presence of timestamps, not whether they are parseable. It reports duplicate/missing column names, malformed record lengths, missing or unparseable timestamps when configured, malformed identifier strings, non-finite/out-of-range coordinates, zero positions (as filtered by the current notebook), and negative or non-finite speeds. A row can contribute to multiple categories.
 

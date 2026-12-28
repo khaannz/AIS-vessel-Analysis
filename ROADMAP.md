@@ -6,12 +6,14 @@ The current repository documents a notebook-based AIS trajectory analysis protot
 - [x] Document the required CSV header, units and timestamp-format assumptions in [the input data guide](docs/input-data.md).
 - [x] Add an independent preflight checker with a synthetic CSV and regression tests.
 - [ ] Document the provenance and exact timezone of individual research datasets.
-- [ ] Add expected journey segmentation outputs for the synthetic AIS fixture.
-- [ ] Record tested Python and dependency versions.
+- [x] Add expected journey segmentation outputs for the synthetic AIS fixture in [the journey guide](docs/journey-segmentation.md).
+- [x] Record tested Python, pandas and NumPy versions for the standalone validation and segmentation tests.
+- [ ] Verify and record the full notebook environment.
 
 ## Reliability
-- [ ] Extract journey segmentation into independently testable functions.
-- [ ] Test speed thresholds, duplicate timestamps, invalid positions and missing observations.
+- [x] Extract the notebook's single-vessel journey segmentation into an independently testable function (notebook unchanged).
+- [x] Regression-test speed and duration thresholds, duplicate timestamps, invalid CSV positions and gap handling on synthetic data.
+- [ ] Validate the complete notebook pipeline on authorized data, including missing observations and invalid coordinates.
 - [ ] Evaluate sensitivity to reporting gaps and segmentation thresholds.
 
 ## Maritime research extensions

@@ -9,9 +9,10 @@ This project analyzes Automatic Identification System (AIS) data to understand v
 │   ├── ais_data_analysis.ipynb    # Main analysis notebook
 │   └── vessel_map.html           # Interactive vessel map (generated)
 ├── ais_csv_check.py              # CSV preflight validation
+├── ais_journey.py                # Reusable journey segmentation
 ├── examples/synthetic_ais.csv     # Fictional input fixture
-├── tests/test_ais_csv_check.py    # Automated unit tests
-├── docs/input-data.md            # Input schema and validation guide
+├── tests/                        # CSV and journey regression tests
+├── docs/                         # Input and journey validation guides
 ├── requirements.txt              # Python dependencies
 ├── .gitignore                   # Git ignore rules
 ├── CONTRIBUTING.md              # Contribution and data handling guidelines
@@ -54,7 +55,7 @@ This project analyzes Automatic Identification System (AIS) data to understand v
    python ais_csv_check.py examples/synthetic_ais.csv --timestamp-format "%Y-%m-%d %H:%M:%S"
    python -m unittest discover -s tests -v
    ```
-   Replace the example path with your authorized dataset. See [the input data guide](docs/input-data.md) for the exact CSV fields, timestamp assumptions, limitations and exit codes. The synthetic fixture checks the preflight tool only.
+   Replace the example path with your authorized dataset. See [the input data guide](docs/input-data.md) for the exact CSV fields, timestamp assumptions, limitations and exit codes. The synthetic fixture checks the preflight tool and the standalone segmentation example.
 
 6. **Run the analysis**
    ```bash
@@ -64,9 +65,12 @@ This project analyzes Automatic Identification System (AIS) data to understand v
 ## 📊 What This Analysis Does
 
 ### Journey Segmentation
-- **Stops**: When vessel speed < 1 knot (docking, anchored)
-- **Moving**: When vessel is in motion
-- **Journeys**: High-speed transits (≥3 knots, ≥10 minutes)
+- **Stops**: Smoothed speed below 1 knot; this is a heuristic state, not proof of docking.
+- **Moving**: Default state when the stop threshold is not met.
+- **Gaps**: Time since the previous observation exceeds 30 minutes; this overrides the speed-based state.
+- **Journeys**: Contiguous moving segments with mean raw speed ≥3 knots and elapsed duration ≥10 minutes.
+
+The standalone [`ais_journey.py`](ais_journey.py) mirrors the notebook's segmentation cell for a single prepared vessel. See the [reproducible journey example](docs/journey-segmentation.md) for expected results, input requirements and threshold behavior. The original notebook is unchanged.
 
 ### Key Features
 - ✅ Data quality checks and timestamp validation
@@ -98,6 +102,10 @@ See `requirements.txt` for complete list:
 - matplotlib: Basic plotting
 - folium: Interactive maps
 - geopy: Geographic distance calculations
+
+## Tests
+
+Run `python -m unittest discover -s tests -v` from the repository root. The CSV tests use the Python standard library; the journey tests also need pandas and NumPy. See [validation and limitations](docs/journey-segmentation.md) for the verified versions and scope.
 
 ## 🤝 Contributing
 
